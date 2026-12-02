@@ -29,14 +29,14 @@ The body is one JSON object:
 ```json
 {
   "source": "corvus-sentinel",
-  "rule": "high-error-rate",
-  "severity": "warning",
+  "rule": "error_rate",
+  "severity": "critical",
   "status": "firing",
-  "title": "High error rate",
-  "text": "…",
-  "fields": { "Host": "app.example.com" },
-  "labels": { "rule": "high-error-rate", "key": "app.example.com" },
-  "link": "https://corvus.example.com/…",
+  "title": "5xx error rate spike · app.example.com",
+  "text": "Error rate over the last 5 min is 12.5% (50 of 400 requests returned 5xx). Check the backend.",
+  "fields": { "Host": "app.example.com", "5xx": "12.5%", "Threshold": "5%" },
+  "labels": { "rule": "error_rate", "key": "app.example.com" },
+  "link": "https://corvus.example.com/traffic",
   "time": "2025-01-01T12:00:00Z"
 }
 ```

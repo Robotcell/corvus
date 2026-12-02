@@ -29,14 +29,14 @@ Corvus는 문제와 공격을 감시하다가 팀 채팅으로 알려 줍니다.
 ```json
 {
   "source": "corvus-sentinel",
-  "rule": "high-error-rate",
-  "severity": "warning",
+  "rule": "error_rate",
+  "severity": "critical",
   "status": "firing",
-  "title": "High error rate",
-  "text": "…",
-  "fields": { "Host": "app.example.com" },
-  "labels": { "rule": "high-error-rate", "key": "app.example.com" },
-  "link": "https://corvus.example.com/…",
+  "title": "5xx error rate spike · app.example.com",
+  "text": "Error rate over the last 5 min is 12.5% (50 of 400 requests returned 5xx). Check the backend.",
+  "fields": { "Host": "app.example.com", "5xx": "12.5%", "Threshold": "5%" },
+  "labels": { "rule": "error_rate", "key": "app.example.com" },
+  "link": "https://corvus.example.com/traffic",
   "time": "2025-01-01T12:00:00Z"
 }
 ```
@@ -45,7 +45,7 @@ Corvus는 문제와 공격을 감시하다가 팀 채팅으로 알려 줍니다.
 - `fields`는 라벨과 값을 짝지은 객체이며, 라벨은 전역 알림 설정의 알림 언어로 표시됩니다.
 - **테스트 전송** 메시지는 `labels`가 `null`이고 `rule`은 `test`, `severity`는 `info`, `status`는 `test`입니다.
 - `link`는 **콘솔 URL**을 설정하지 않으면 빈 문자열입니다. `time`은 UTC 기준 RFC 3339 형식입니다.
-- 해제된 알림의 `title`은 현지화된 "Resolved · " 접두사로 시작합니다.
+- 해제된 알림의 `title`은 현지화된 접두사로 시작합니다. 알림 언어가 한국어이면 "해제됨 · "입니다.
 
 채널에 비밀 값이 있으면 헤더가 두 개 더 붙습니다.
 
